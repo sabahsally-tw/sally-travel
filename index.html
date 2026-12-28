@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>莎莉旅遊資訊網</title>
+<meta name="description" content="旅遊 DM 依地點分類，點進去看全部圖片；也可以依出發日期期間搜尋。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#fff7f5;color:#3d2c35}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.hero{background:#fdeef2;border-radius:24px;padding:28px;display:flex;gap:20px;justify-content:space-between;align-items:flex-start}
+.brand-tag{color:#c2436b;font-weight:700;letter-spacing:2px;font-size:14px}
+h1{font-size:clamp(32px,6vw,52px);margin:6px 0 12px}
+.hero p{font-size:clamp(16px,2.6vw,21px);line-height:1.6;max-width:560px}
+.contact{margin-top:16px;font-size:clamp(18px,3vw,24px);font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;text-decoration:none;font-size:20px;font-weight:700;padding:14px 26px;border-radius:999px}
+.btn-phone{background:#e75480;color:#fff}
+.btn-line{background:#ffd93b;color:#3d2c35}
+.line-logo{background:#06c755;color:#fff;font-size:11px;font-weight:900;padding:4px 6px;border-radius:6px;letter-spacing:.5px}
+.hero img{width:min(300px,38vw);border-radius:16px;object-fit:cover}
+.updated{background:#fff;border-radius:999px;padding:16px 24px;margin:18px 0;font-size:clamp(18px,3vw,24px);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+h2{font-size:clamp(24px,4vw,34px);margin:26px 0 6px}
+h2 small{font-size:16px;color:#9a7b88;font-weight:400;margin-left:8px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:14px}
+.cat{background:#fff;border:2px solid transparent;border-radius:20px;padding:20px;cursor:pointer;text-align:left;font-family:inherit}
+.cat:hover{border-color:#f3b8ca}
+.cat.active{border-color:#e75480;background:#fdeef2}
+.cat .name{font-size:24px;font-weight:800}
+.cat .count{display:inline-block;margin-top:10px;background:#fde3ec;color:#c2436b;font-weight:700;padding:5px 14px;border-radius:999px}
+.search{background:#fff;border-radius:20px;padding:20px;margin-top:26px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.search label{font-weight:700;display:block;margin:12px 0 6px}
+.search input{width:100%;font-size:18px;padding:13px 16px;border:2px solid #f0d5de;border-radius:12px;font-family:inherit}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.search .row{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+.btn-main{background:#e75480;color:#fff}
+.btn-clear{background:#f3e4ea;color:#3d2c35}
+.results-head{margin:28px 0 12px;font-size:22px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#f7e6ec}
+.card .info{padding:12px 14px}
+.card .title{font-weight:700;line-height:1.45}
+.card .meta{color:#9a7b88;font-size:14px;margin-top:6px;line-height:1.5}
+.more{display:block;margin:24px auto}
+.empty{text-align:center;color:#9a7b88;padding:40px 0;font-size:18px}
+.service{margin:36px 0}
+.service img{width:100%;border-radius:20px;cursor:zoom-in}
+footer{text-align:center;color:#9a7b88;padding:28px 0 40px;line-height:1.8}
+.lightbox{position:fixed;inset:0;background:rgba(20,10,15,.93);display:none;z-index:50;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:96vw;max-height:76vh;object-fit:contain;border-radius:8px}
+.lb-title{color:#fff;font-size:18px;font-weight:700;margin:14px 0 4px;text-align:center;max-width:92vw}
+.lb-meta{color:#e8c9d4;font-size:14px;text-align:center;max-width:92vw;line-height:1.6}
+.lb-btns{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+.lb-btns button{font-size:17px;font-weight:700;padding:11px 22px;border-radius:999px;border:none;cursor:pointer;font-family:inherit}
+.lb-close{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:none;font-size:22px;cursor:pointer;background:#fff}
+@media(max-width:640px){.hero{flex-direction:column-reverse}.hero img{width:100%;max-height:300px}.dates{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="brand-tag">SALLY TRAVEL</div>
+      <h1>莎莉旅遊資訊網</h1>
+      <p>旅遊 DM 依地點分類，點進去看全部圖片；也可以依出發日期期間搜尋。</p>
+      <div class="contact">聯絡窗口：王莎莉（專業領隊）</div>
+      <div class="btns">
+        <a class="btn btn-phone" href="tel:0908400298">📞 0908400298</a>
+        <button class="btn btn-line" id="lineBtn" type="button"><span class="line-logo">LINE</span> OKINAWASALLY</button>
+      </div>
+    </div>
+    <img src="assets/brand.jpg" alt="莎莉旅遊資訊網">
+  </section>
+
+  <div class="updated">📅 更新日期：<span id="updatedDate">載入中…</span></div>
+
+  <div id="catSections"></div>
+
+  <section class="search" id="searchBox">
+    <h2 style="margin-top:0">搜尋 DM</h2>
+    <label for="kw">關鍵字（地點、景點、行程名稱）</label>
+    <input id="kw" type="search" placeholder="例如：北海道、藏王樹冰、郵輪">
+    <div class="dates">
+      <div><label for="dStart">出發日期起</label><input id="dStart" type="date"></div>
+      <div><label for="dEnd">出發日期迄</label><input id="dEnd" type="date"></div>
+    </div>
+    <div class="row">
+      <button class="btn btn-main" id="searchBtn" type="button">搜尋</button>
+      <button class="btn btn-clear" id="clearBtn" type="button">清除搜尋</button>
+    </div>
+  </section>
+
+  <div class="results-head" id="resultsHead">點上方分類看全部 DM，或用搜尋找行程</div>
+  <div class="grid" id="grid"></div>
+  <button class="btn btn-main more" id="moreBtn" type="button" style="display:none">顯示更多</button>
+
+  <section class="service">
+    <h2>服務流程</h2>
+    <img src="assets/service-flow.jpg" alt="服務流程" id="serviceImg">
+  </section>
+
+  <section class="service">
+    <h2>聯絡我</h2>
+    <img src="assets/name-card.jpg" alt="王莎莉名片" id="cardImg">
+  </section>
+
+  <footer>莎莉旅遊資訊網<br>聯絡窗口：王莎莉（專業領隊）・LINE：OKINAWASALLY</footer>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" type="button" aria-label="關閉">✕</button>
+  <img id="lbImg" alt="">
+  <div class="lb-title" id="lbTitle"></div>
+  <div class="lb-meta" id="lbMeta"></div>
+  <div class="lb-btns">
+    <button id="lbPrev" type="button">◀ 上一張</button>
+    <button id="lbNext" type="button">下一張 ▶</button>
+    <button id="lbLine" type="button"><span class="line-logo">LINE</span> OKINAWASALLY</button>
+  </div>
+</div>
+
+<script>
+const GROUPS=[
+ {title:"A. 國外旅遊",hint:"點分類看全部 DM",cats:["日本","韓國","東南亞","歐洲","中國","美國紐澳島嶼","郵輪","其他未分類地區"]},
+ {title:"B. 國內旅遊",hint:"台灣本島與離島",cats:["台灣本島","台灣離島"]},
+ {title:"C. 出發地",hint:"依出發機場",cats:["台中出發","高雄出發"]}
+];
+const DISPLAY={"美國紐澳島嶼":"美國、紐、澳、島嶼"};
+let DATA=null,current=[],shown=0,activeCat=null,lbIndex=0;
+const PAGE=60;
+const $=id=>document.getElementById(id);
+const thumb=(id,w)=>"https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w"+w;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function load(){
+  const res=await fetch("dm-data.json?v="+Date.now(),{cache:"no-store"});
+  if(!res.ok)throw new Error("dm-data.json "+res.status);
+  DATA=await res.json();
+  $("updatedDate").textContent=DATA.lastUpdatedDate||"";
+  renderCats();
+}
+function counts(){
+  const c={};
+  for(const dm of DATA.dms)for(const cat of dm.categories||[])c[cat]=(c[cat]||0)+1;
+  return c;
+}
+function renderCats(){
+  const c=counts();
+  $("catSections").innerHTML=GROUPS.map(g=>
+    `<h2>${esc(g.title)}<small>${esc(g.hint)}</small></h2><div class="cats">`+
+    g.cats.map(cat=>`<button type="button" class="cat${cat===activeCat?" active":""}" data-cat="${esc(cat)}"><div class="name">${esc(DISPLAY[cat]||cat)}</div><span class="count">${c[cat]||0} 張 DM</span></button>`).join("")+
+    `</div>`).join("");
+  document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>selectCat(b.dataset.cat));
+}
+function metaLine(dm){
+  const parts=[];
+  if(dm.regions&&dm.regions.length)parts.push(dm.regions.join("・"));
+  if(dm.departureDate)parts.push("出發 "+dm.departureDate.replaceAll("-","/"));
+  else if(dm.departureNote)parts.push(dm.departureNote);
+  return parts.join("｜");
+}
+function show(list,head){
+  current=list;shown=0;
+  $("resultsHead").textContent=head+"（共 "+list.length+" 張）";
+  $("grid").innerHTML=list.length?"":'<div class="empty">找不到符合的 DM，換個關鍵字或日期試試。</div>';
+  renderMore();
+  $("resultsHead").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderMore(){
+  const slice=current.slice(shown,shown+PAGE);
+  $("grid").insertAdjacentHTML("beforeend",slice.map((dm,i)=>
+    `<article class="card" data-i="${shown+i}"><img loading="lazy" src="${thumb(dm.driveFileId,400)}" alt="${esc(dm.title||"")}"><div class="info"><div class="title">${esc(dm.title||"旅遊 DM")}</div><div class="meta">${esc(metaLine(dm))}</div></div></article>`).join(""));
+  shown+=slice.length;
+  $("moreBtn").style.display=shown<current.length?"block":"none";
+  document.querySelectorAll(".card").forEach(card=>card.onclick=()=>openLb(+card.dataset.i));
+}
+$("moreBtn").onclick=renderMore;
+function selectCat(cat){
+  activeCat=cat;renderCats();
+  show(DATA.dms.filter(dm=>(dm.categories||[]).includes(cat)),DISPLAY[cat]||cat);
+}
+function doSearch(){
+  const kw=$("kw").value.trim();
+  let start=$("dStart").value,end=$("dEnd").value;
+  if(start&&end&&start>end){[start,end]=[end,start];$("dStart").value=start;$("dEnd").value=end;}
+  const words=kw.split(/\s+/).filter(Boolean);
+  const list=DATA.dms.filter(dm=>{
+    if(activeCat&&!(dm.categories||[]).includes(activeCat))return false;
+    if(start||end){
+      if(!dm.departureDate)return false;
+      if(start&&dm.departureDate<start)return false;
+      if(end&&dm.departureDate>end)return false;
+    }
+    if(words.length){
+      const hay=[dm.title||"",...(dm.keywords||[]),...(dm.regions||[]),...(dm.categories||[])].join(" ");
+      if(!words.every(w=>hay.includes(w)))return false;
+    }
+    return true;
+  });
+  const label=[activeCat?DISPLAY[activeCat]||activeCat:"",kw,start||end?`出發 ${start||"…"} ～ ${end||"…"}`:""].filter(Boolean).join("・")||"全部 DM";
+  show(list,"搜尋結果："+label);
+}
+$("searchBtn").onclick=doSearch;
+$("kw").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch();});
+$("clearBtn").onclick=()=>{
+  $("kw").value="";$("dStart").value="";$("dEnd").value="";activeCat=null;renderCats();
+  current=[];$("grid").innerHTML="";$("moreBtn").style.display="none";
+  $("resultsHead").textContent="點上方分類看全部 DM，或用搜尋找行程";
+};
+function openLb(i){
+  lbIndex=i;const dm=current[i];if(!dm)return;
+  $("lbImg").src=thumb(dm.driveFileId,1280);
+  $("lbTitle").textContent=dm.title||"旅遊 DM";
+  $("lbMeta").textContent=metaLine(dm);
+  $("lightbox").classList.add("open");
+}
+$("lbClose").onclick=()=>$("lightbox").classList.remove("open");
+$("lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")$("lightbox").classList.remove("open");});
+$("lbPrev").onclick=()=>openLb((lbIndex-1+current.length)%current.length);
+$("lbNext").onclick=()=>openLb((lbIndex+1)%current.length);
+document.addEventListener("keydown",e=>{
+  if(!$("lightbox").classList.contains("open"))return;
+  if(e.key==="Escape")$("lightbox").classList.remove("open");
+  if(e.key==="ArrowLeft")$("lbPrev").click();
+  if(e.key==="ArrowRight")$("lbNext").click();
+});
+async function copyLine(){
+  try{await navigator.clipboard.writeText("OKINAWASALLY");alert("LINE ID 已複製：OKINAWASALLY");}
+  catch{alert("LINE ID：OKINAWASALLY");}
+}
+$("lineBtn").onclick=copyLine;
+$("lbLine").onclick=copyLine;
+$("serviceImg").onclick=()=>window.open("assets/service-flow.jpg","_blank");
+$("cardImg").onclick=()=>window.open("assets/name-card.jpg","_blank");
+load().catch(err=>{
+  $("updatedDate").textContent="載入失敗，請重新整理";
+  $("resultsHead").textContent="資料載入失敗（"+err.message+"），請重新整理頁面。";
+});
+</script>
+</body>
+</html>

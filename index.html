@@ -133,7 +133,7 @@ const DISPLAY={"美國紐澳島嶼":"美國、紐、澳、島嶼"};
 let DATA=null,current=[],shown=0,activeCat=null,lbIndex=0;
 const PAGE=60;
 const $=id=>document.getElementById(id);
-const thumb=(id,w)=>"https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w"+w;
+const thumb=(id,w)=>"https://lh3.googleusercontent.com/d/"+encodeURIComponent(id)+"=w"+w;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 async function load(){

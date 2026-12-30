@@ -136,10 +136,19 @@ const $=id=>document.getElementById(id);
 const thumb=(id,w)=>"https://lh3.googleusercontent.com/d/"+encodeURIComponent(id)+"=w"+w;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+function sortByUpdated(list){
+  // 最新更新在前：依 updatedAt 降冪；無日期排最後，同時間保持原順序
+  return list.map((dm,i)=>[dm,i]).sort((a,b)=>{
+    const x=a[0].updatedAt||"",y=b[0].updatedAt||"";
+    if(x!==y)return x<y?1:-1;
+    return a[1]-b[1];
+  }).map(p=>p[0]);
+}
 async function load(){
   const res=await fetch("dm-data.json?v="+Date.now(),{cache:"no-store"});
   if(!res.ok)throw new Error("dm-data.json "+res.status);
   DATA=await res.json();
+  DATA.dms=sortByUpdated(DATA.dms||[]);
   $("updatedDate").textContent=DATA.lastUpdatedDate||"";
   renderCats();
 }
@@ -164,7 +173,7 @@ function metaLine(dm){
   return parts.join("｜");
 }
 function show(list,head){
-  current=list;shown=0;
+  current=sortByUpdated(list);shown=0;
   $("resultsHead").textContent=head+"（共 "+list.length+" 張）";
   $("grid").innerHTML=list.length?"":'<div class="empty">找不到符合的 DM，換個關鍵字或日期試試。</div>';
   renderMore();

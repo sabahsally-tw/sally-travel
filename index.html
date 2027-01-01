@@ -10,12 +10,14 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#fff7f5;color:#3d2c35}
 .wrap{max-width:1100px;margin:0 auto;padding:16px}
-.hero{background:#fdeef2;border-radius:24px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:12px 16px;justify-content:space-between;align-items:center}
+.hero{background:#fdeef2;border-radius:24px;padding:20px 22px}
+.hero-top{display:flex;flex-wrap:nowrap;gap:12px 16px;justify-content:space-between;align-items:center}
+.hero-text{flex:1;min-width:0}
 .brand-tag{color:#c2436b;font-weight:700;letter-spacing:2px;font-size:14px}
 h1{font-size:clamp(28px,5vw,44px);margin:4px 0 8px}
 .hero p{font-size:clamp(15px,2.4vw,19px);line-height:1.5;max-width:560px}
 .contact{margin-top:10px;font-size:clamp(17px,2.8vw,22px);font-weight:700}
-.btns{display:flex;flex-wrap:nowrap;gap:10px;width:100%}.btns .btn{flex:1}
+.btns{display:flex;flex-wrap:nowrap;gap:10px;width:100%;margin-top:12px}.btns .btn{flex:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;cursor:pointer;text-decoration:none;font-size:18px;font-weight:700;padding:12px 20px;border-radius:999px;white-space:nowrap;font-family:inherit}
 .btn-phone{background:#e75480;color:#fff}
 .btn-line{background:#ffd93b;color:#3d2c35}
@@ -67,13 +69,15 @@ footer{text-align:center;color:#9a7b88;padding:28px 0 40px;line-height:1.8}
 <body>
 <div class="wrap">
   <section class="hero">
-    <div>
-      <div class="brand-tag">SALLY TRAVEL</div>
-      <h1>莎莉旅遊資訊網</h1>
-      <p>旅遊 DM 依地點分類，點進去看全部圖片；也可以依出發日期期間搜尋。</p>
-      <div class="contact">聯絡窗口：王莎莉（專業領隊）</div>
+    <div class="hero-top">
+      <div class="hero-text">
+        <div class="brand-tag">SALLY TRAVEL</div>
+        <h1>莎莉旅遊資訊網</h1>
+        <p>旅遊 DM 依地點分類，點進去看全部圖片；也可以依出發日期期間搜尋。</p>
+        <div class="contact">聯絡窗口：王莎莉（專業領隊）</div>
+      </div>
+      <img src="assets/brand.jpg" alt="莎莉旅遊資訊網">
     </div>
-    <img src="assets/brand.jpg" alt="莎莉旅遊資訊網">
     <div class="btns">
       <a class="btn btn-phone" href="tel:0908400298">📞 0908400298</a>
       <button class="btn btn-line" id="lineBtn" type="button"><span class="line-logo">LINE</span> OKINAWASALLY</button>

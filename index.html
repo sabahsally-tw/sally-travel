@@ -10,17 +10,17 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#fff7f5;color:#3d2c35}
 .wrap{max-width:1100px;margin:0 auto;padding:16px}
-.hero{background:#fdeef2;border-radius:24px;padding:28px;display:flex;gap:20px;justify-content:space-between;align-items:flex-start}
+.hero{background:#fdeef2;border-radius:24px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:12px 16px;justify-content:space-between;align-items:center}
 .brand-tag{color:#c2436b;font-weight:700;letter-spacing:2px;font-size:14px}
-h1{font-size:clamp(32px,6vw,52px);margin:6px 0 12px}
-.hero p{font-size:clamp(16px,2.6vw,21px);line-height:1.6;max-width:560px}
-.contact{margin-top:16px;font-size:clamp(18px,3vw,24px);font-weight:700}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
-.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;text-decoration:none;font-size:20px;font-weight:700;padding:14px 26px;border-radius:999px}
+h1{font-size:clamp(28px,5vw,44px);margin:4px 0 8px}
+.hero p{font-size:clamp(15px,2.4vw,19px);line-height:1.5;max-width:560px}
+.contact{margin-top:10px;font-size:clamp(17px,2.8vw,22px);font-weight:700}
+.btns{display:flex;flex-wrap:nowrap;gap:10px;width:100%}.btns .btn{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;cursor:pointer;text-decoration:none;font-size:18px;font-weight:700;padding:12px 20px;border-radius:999px;white-space:nowrap;font-family:inherit}
 .btn-phone{background:#e75480;color:#fff}
 .btn-line{background:#ffd93b;color:#3d2c35}
 .line-logo{background:#06c755;color:#fff;font-size:11px;font-weight:900;padding:4px 6px;border-radius:6px;letter-spacing:.5px}
-.hero img{width:min(300px,38vw);border-radius:16px;object-fit:cover}
+.hero img{width:min(210px,30vw);border-radius:16px;object-fit:cover;flex:none}
 .updated{background:#fff;border-radius:999px;padding:16px 24px;margin:18px 0;font-size:clamp(18px,3vw,24px);font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.05)}
 h2{font-size:clamp(24px,4vw,34px);margin:26px 0 6px}
 h2 small{font-size:16px;color:#9a7b88;font-weight:400;margin-left:8px}
@@ -57,7 +57,11 @@ footer{text-align:center;color:#9a7b88;padding:28px 0 40px;line-height:1.8}
 .lb-btns{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;justify-content:center}
 .lb-btns button{font-size:17px;font-weight:700;padding:11px 22px;border-radius:999px;border:none;cursor:pointer;font-family:inherit}
 .lb-close{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:none;font-size:22px;cursor:pointer;background:#fff}
-@media(max-width:640px){.hero{flex-direction:column-reverse}.hero img{width:100%;max-height:300px}.dates{grid-template-columns:1fr}}
+@media(max-width:640px){.hero{padding:16px;gap:12px}.hero img{width:104px}.hero p{font-size:14px}.contact{font-size:16px}.btns{gap:8px}.btn{font-size:15px;padding:10px 12px}.dates{grid-template-columns:1fr}}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 8px}
+.tab{font-family:inherit;font-size:clamp(18px,3vw,22px);font-weight:800;padding:14px 10px;border-radius:16px;border:2px solid #f3b8ca;background:#fff;color:#c2436b;cursor:pointer}
+.tab.active{background:#e75480;border-color:#e75480;color:#fff}
+.panel[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -68,17 +72,22 @@ footer{text-align:center;color:#9a7b88;padding:28px 0 40px;line-height:1.8}
       <h1>莎莉旅遊資訊網</h1>
       <p>旅遊 DM 依地點分類，點進去看全部圖片；也可以依出發日期期間搜尋。</p>
       <div class="contact">聯絡窗口：王莎莉（專業領隊）</div>
-      <div class="btns">
-        <a class="btn btn-phone" href="tel:0908400298">📞 0908400298</a>
-        <button class="btn btn-line" id="lineBtn" type="button"><span class="line-logo">LINE</span> OKINAWASALLY</button>
-      </div>
     </div>
     <img src="assets/brand.jpg" alt="莎莉旅遊資訊網">
+    <div class="btns">
+      <a class="btn btn-phone" href="tel:0908400298">📞 0908400298</a>
+      <button class="btn btn-line" id="lineBtn" type="button"><span class="line-logo">LINE</span> OKINAWASALLY</button>
+    </div>
   </section>
 
   <div class="updated">📅 更新日期：<span id="updatedDate">載入中…</span></div>
 
-  <section>
+  <nav class="tabs" role="tablist" aria-label="首頁標籤">
+    <button class="tab active" id="tabDm" type="button" role="tab" aria-selected="true">旅遊 DM</button>
+    <button class="tab" id="tabCruise" type="button" role="tab" aria-selected="false">郵輪行程報價</button>
+  </nav>
+
+  <section class="panel" id="panelCruise" hidden>
     <h2>🚢 郵輪行程報價</h2>
     <div class="cats">
       <a class="cat" href="cruise-star/" style="text-decoration:none;color:inherit"><div class="name">2027 探索星號郵輪</div><span class="count">行程與報價</span></a>
@@ -86,6 +95,7 @@ footer{text-align:center;color:#9a7b88;padding:28px 0 40px;line-height:1.8}
     </div>
   </section>
 
+  <div class="panel" id="panelDm">
   <div id="catSections"></div>
 
   <section class="search" id="searchBox">
@@ -105,6 +115,7 @@ footer{text-align:center;color:#9a7b88;padding:28px 0 40px;line-height:1.8}
   <div class="results-head" id="resultsHead">點上方分類看全部 DM，或用搜尋找行程</div>
   <div class="grid" id="grid"></div>
   <button class="btn btn-main more" id="moreBtn" type="button" style="display:none">顯示更多</button>
+  </div>
 
   <section class="service">
     <h2>服務流程</h2>
@@ -171,7 +182,7 @@ function renderCats(){
     `<h2>${esc(g.title)}<small>${esc(g.hint)}</small></h2><div class="cats">`+
     g.cats.map(cat=>`<button type="button" class="cat${cat===activeCat?" active":""}" data-cat="${esc(cat)}"><div class="name">${esc(DISPLAY[cat]||cat)}</div><span class="count">${c[cat]||0} 張 DM</span></button>`).join("")+
     `</div>`).join("");
-  document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>selectCat(b.dataset.cat));
+  document.querySelectorAll("button.cat[data-cat]").forEach(b=>b.onclick=()=>selectCat(b.dataset.cat));
 }
 function metaLine(dm){
   const parts=[];
@@ -253,6 +264,13 @@ $("lineBtn").onclick=copyLine;
 $("lbLine").onclick=copyLine;
 $("serviceImg").onclick=()=>window.open("assets/service-flow.jpg","_blank");
 $("cardImg").onclick=()=>window.open("assets/name-card.jpg","_blank");
+function switchTab(cruise){
+  $("panelDm").hidden=cruise;$("panelCruise").hidden=!cruise;
+  $("tabDm").classList.toggle("active",!cruise);$("tabCruise").classList.toggle("active",cruise);
+  $("tabDm").setAttribute("aria-selected",String(!cruise));$("tabCruise").setAttribute("aria-selected",String(cruise));
+}
+$("tabDm").onclick=()=>switchTab(false);
+$("tabCruise").onclick=()=>switchTab(true);
 load().catch(err=>{
   $("updatedDate").textContent="載入失敗，請重新整理";
   $("resultsHead").textContent="資料載入失敗（"+err.message+"），請重新整理頁面。";

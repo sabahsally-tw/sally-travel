@@ -14,10 +14,10 @@ body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;ba
 .hero-top{display:flex;flex-wrap:nowrap;gap:12px 16px;justify-content:space-between;align-items:center}
 .hero-text{flex:1;min-width:0}
 .brand-tag{color:#c2436b;font-weight:700;letter-spacing:2px;font-size:14px}
-h1{font-size:clamp(28px,5vw,44px);margin:4px 0 8px}
+h1{font-size:clamp(22px,7vw,44px);margin:4px 0 8px;white-space:nowrap}
 .hero p{font-size:clamp(15px,2.4vw,19px);line-height:1.5;max-width:560px}
-.contact{margin-top:10px;font-size:clamp(17px,2.8vw,22px);font-weight:700}
-.btns{display:flex;flex-wrap:nowrap;gap:10px;width:100%;margin-top:12px}.btns .btn{flex:1}
+.contact{margin-top:10px;font-size:clamp(15px,4.8vw,22px);font-weight:700;white-space:nowrap}
+.btns{display:flex;flex-wrap:nowrap;gap:10px;width:100%;max-width:100%;margin-top:12px}.btns .btn{flex:1 1 0;min-width:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;cursor:pointer;text-decoration:none;font-size:18px;font-weight:700;padding:12px 20px;border-radius:999px;white-space:nowrap;font-family:inherit}
 .btn-phone{background:#e75480;color:#fff}
 .btn-line{background:#ffd93b;color:#3d2c35}
@@ -59,7 +59,7 @@ footer{text-align:center;color:#9a7b88;padding:28px 0 40px;line-height:1.8}
 .lb-btns{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;justify-content:center}
 .lb-btns button{font-size:17px;font-weight:700;padding:11px 22px;border-radius:999px;border:none;cursor:pointer;font-family:inherit}
 .lb-close{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:none;font-size:22px;cursor:pointer;background:#fff}
-@media(max-width:640px){.hero{padding:16px;gap:12px}.hero img{width:104px}.hero p{font-size:14px}.contact{font-size:16px}.btns{gap:8px}.btn{font-size:15px;padding:10px 12px}.dates{grid-template-columns:1fr}}
+@media(max-width:640px){.hero{padding:14px}.hero-top{gap:10px}.hero img{width:92px}h1{font-size:6.7vw}.hero p{font-size:14px}.contact{font-size:4.9vw}.btns{gap:8px}.btn{font-size:3.4vw;padding:10px 4px;gap:4px;letter-spacing:-.2px}.line-logo{font-size:10px;padding:3px 4px}.dates{grid-template-columns:1fr}}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 8px}
 .tab{font-family:inherit;font-size:clamp(18px,3vw,22px);font-weight:800;padding:14px 10px;border-radius:16px;border:2px solid #f3b8ca;background:#fff;color:#c2436b;cursor:pointer}
 .tab.active{background:#e75480;border-color:#e75480;color:#fff}
@@ -74,10 +74,10 @@ footer{text-align:center;color:#9a7b88;padding:28px 0 40px;line-height:1.8}
         <div class="brand-tag">SALLY TRAVEL</div>
         <h1>莎莉旅遊資訊網</h1>
         <p>旅遊 DM 依地點分類，點進去看全部圖片；也可以依出發日期期間搜尋。</p>
-        <div class="contact">聯絡窗口：王莎莉（專業領隊）</div>
       </div>
       <img src="assets/brand.jpg" alt="莎莉旅遊資訊網">
     </div>
+    <div class="contact">聯絡窗口：王莎莉（專業領隊）</div>
     <div class="btns">
       <a class="btn btn-phone" href="tel:0908400298">📞 0908400298</a>
       <button class="btn btn-line" id="lineBtn" type="button"><span class="line-logo">LINE</span> OKINAWASALLY</button>
